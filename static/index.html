@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Mail Analyzer</title>
+    <meta name="description" content="Instantly analyze your .mbox files to extract job application deadlines.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background"></div>
+    <main class="glass-panel">
+        <header>
+            <h1>Application Analyzer</h1>
+            <p>Upload your .mbox file to instantly extract assessment deadlines.</p>
+        </header>
+
+        <section class="upload-zone" id="drop-zone">
+            <input type="file" id="file-input" accept=".mbox" hidden>
+            <div class="upload-content">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <h3>Drag & Drop your .mbox file</h3>
+                <p>or <button id="browse-btn" class="text-btn">browse</button> your files</p>
+                <div id="loading-spinner" class="spinner hidden"></div>
+            </div>
+        </section>
+
+        <section class="results-section hidden" id="results">
+            <h2>Extracted Appointments</h2>
+            <div class="table-container">
+                <table id="data-table">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Subject</th>
+                            <th>Deadline</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Rows injected dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+            <button id="reset-btn" class="primary-btn">Analyze Another File</button>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

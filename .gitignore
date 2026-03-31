@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.mbox
+output.csv
+.DS_Store
+*.pyc
